@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-bg text-ink antialiased; font-family: theme("fontFamily.sans"); }
+  body { @apply min-h-screen; }
+  :focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg; }
+  .num { font-family: theme("fontFamily.mono"); font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .card { @apply rounded-card border border-border bg-surface shadow-card; }
+  .card-title { @apply text-sm font-semibold text-ink; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted; }
+}
+
+/* Leaflet */
+.leaflet-container { font-family: theme("fontFamily.sans"); background: #eef2f6; }
+.leaflet-tooltip.node-tip {
+  @apply rounded-lg border border-border bg-surface px-3 py-2 text-ink shadow-pop;
+}
+.leaflet-tooltip.node-tip::before { display: none; }
+.leaflet-div-icon.marker-reset { background: transparent; border: 0; }
+.leaflet-control-zoom a:focus-visible { box-shadow: 0 0 0 2px theme("colors.accent.DEFAULT"); }
+
+@keyframes marker-ping { 0% { transform: scale(0.8); opacity: .7 } 100% { transform: scale(2.2); opacity: 0 } }
+.marker-ping { animation: marker-ping 1.6s ease-out infinite; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
